@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="/">
+    <title>Servers and Databases | Inside the Internet</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h2>INSIDE <span>THE INTERNET</span></h2>
+        <nav aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="index.html#topics">Topics</a>
+            <a href="index.html#about">About</a>
+            {% if current_user %}
+                <a href="{{ url_for('progress') }}">My Progress</a>
+                <form class="inline-form" action="{{ url_for('logout') }}" method="post">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="nav-link-button" type="submit">Sign Out</button>
+                </form>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="signin-link">Sign In</a>
+                <a href="{{ url_for('register') }}">Create Account</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <section class="topic-hero">
+        <p>TOPIC {{ "%02d"|format(lesson.position) }}</p>
+        <h1>{{ lesson.title }}</h1>
+        <p>{{ lesson.summary }}</p>
+    </section>
+
+    <section class="topic-intro">
+        <div class="section-heading">
+            <p class="section-label">THE FOUNDATION</p>
+            <h2>Storage and Processing</h2>
+            <p>
+                Servers run software that handles requests.
+                Databases organize and retrieve information
+                safely and efficiently.
+            </p>
+        </div>
+
+        <div class="intro-content">
+            <div class="intro-text">
+                <h3>What Is a Server?</h3>
+                <p>
+                    A server is a computer or program that provides
+                    resources or services to other devices called clients.
+                </p>
+                <p>
+                    A database stores structured information, such as
+                    profiles, posts and transactions, for later retrieval.
+                </p>
+            </div>
+
+            <div class="intro-highlight">
+                <h3>Did You Know?</h3>
+                <p>
+                    Large applications often use multiple servers and
+                    databases so traffic can be distributed and failures
+                    can be contained.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <div class="section-heading">
+            <p class="section-label">REQUEST AND RESPONSE</p>
+            <h2>How Data Is Retrieved</h2>
+        </div>
+
+        <div class="process-container">
+            <div class="process-card">
+                <div class="process-number">01</div>
+                <h3>Client Request</h3>
+                <p>The application asks the server for a resource or action.</p>
+            </div>
+
+            <div class="process-arrow"></div>
+
+            <div class="process-card">
+                <div class="process-number">02</div>
+                <h3>Server Logic</h3>
+                <p>The server validates the request and determines what data is needed.</p>
+            </div>
+
+            <div class="process-arrow"></div>
+
+            <div class="process-card">
+                <div class="process-number">03</div>
+                <h3>Database Query</h3>
+                <p>The server reads or writes structured data and returns a response.</p>
+            </div>
+        </div>
+    </section>
+    {% include "_lesson_progress.html" %}
+</body>
+</html>

@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="/">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <title>Sign In | Inside the Internet</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                INSIDE <span>THE INTERNET</span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#topics">Topics</a></li>
+                <li><a href="index.html#about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="signin-page">
+
+        <div class="signin-card">
+
+            <p class="section-label">WELCOME BACK</p>
+
+            <h1>Sign In</h1>
+
+            <p class="signin-description">
+                Access your digital learning experience.
+            </p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <p class="flash-message flash-{{ category }}" role="status">{{ message }}</p>
+                {% endfor %}
+            {% endwith %}
+
+            <form id="signin-form" action="{{ url_for('login') }}" method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit">Sign In →</button>
+
+            </form>
+
+            <p class="signin-description">
+                New here? <a href="{{ url_for('register') }}">Create an account</a> to save your progress.
+            </p>
+
+            <a href="{{ url_for('home') }}" class="back-link">
+                ← Back to Homepage
+            </a>
+
+           
+
+        </div>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='signin.js') }}"></script>
+
+</body>
+</html>
